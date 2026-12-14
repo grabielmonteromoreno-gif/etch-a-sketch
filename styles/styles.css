@@ -1,0 +1,94 @@
+/*Variables and reset*/
+:root {
+    --color-background: #111827;
+    --color-surface: #1f2937;
+    --color-primary: #93c5fd;
+    --color-primary-hover: #bfdbfe;
+    --color-text: #f9fafb;
+    --color-muted: #9ca3af;
+
+    --container-width: 700px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+/*CONTENEDOR PRINCIPAL*/
+.grid {
+    width: min(100% - 32px, var(--container-width));
+    border: 1px solid var(--color-surface);
+    border-radius: 10px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    display: grid;
+    overflow: hidden;
+}
+
+.cell {
+    border: 1px solid var(--color-surface);
+    background-color: var(--color-background);
+}
+
+/*TÍTULOS*/
+h1 {
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center
+}
+
+/*BOTONES*/
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+
+}
+
+.button {
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.2s ease,
+        transform 0.2s ease;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: var(--color-primary-hover);
+    
+    transform: translateY(-2px);
+}
+
+.button:focus-visible {
+    outline: 3px solid var(--color-muted);
+    outline-offset: 3px;
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
